@@ -98,6 +98,29 @@ describe('WorldStateService 스테일 폴백', () => {
   });
 });
 
+describe('WorldStateService 타우 균열', () => {
+  it('노드 ID로 온 타우 균열만 이름과 미션 타입을 치환한다', async () => {
+    const service = new WorldStateService(
+      {
+        request: vi.fn().mockResolvedValue([
+          { node: 'TauNode156', missionType: 'Convoy_defense', tier: 'Omnia' },
+          { node: 'Hydron (Sedna)', missionType: 'Defense', tier: 'Axi' },
+        ]),
+      } as never,
+      {
+        findOneBy: vi.fn().mockResolvedValue(null),
+        create: vi.fn((value: object) => ({ ...value })),
+        save: vi.fn().mockResolvedValue(undefined),
+      } as never,
+    );
+
+    await expect(service.voidFissures()).resolves.toEqual([
+      { node: 'Basalt (Perita)', missionType: 'Convoy', tier: 'Omnia' },
+      { node: 'Hydron (Sedna)', missionType: 'Defense', tier: 'Axi' },
+    ]);
+  });
+});
+
 /** get()은 캐시가 있으면 실패를 삼킨다 — ping()은 그걸 우회해서 지금 이 순간의 상태를 알아야 한다 */
 describe('WorldStateService ping', () => {
   it('캐시를 거치지 않고 직접 요청한다', async () => {

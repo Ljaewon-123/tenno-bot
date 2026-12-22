@@ -29,7 +29,7 @@
     "@nestjs/platform-express": "^12.1.2",
     "@nestjs/schedule": "^12.0.2",
     "@nestjs/typeorm": "^12.0.2",
-    "@wfcd/items": "^1.1275.8",
+    "@wfcd/items": "^1.1276.74",
     "axios": "^1.18.1",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",

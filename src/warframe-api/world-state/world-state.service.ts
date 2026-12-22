@@ -6,6 +6,7 @@ import { CacheRepository } from '../shared/modules/repositories/cache.repository
 import {
   CYCLE_CACHE_KEY,
   STALE_MAX_MINUTES,
+  TAU_NODES,
   TTL_SECONDS,
 } from './constants.js';
 import { markStale, staleAsOf } from './stale.js';
@@ -48,6 +49,9 @@ export class WorldStateService {
       CacheKey.WorldStateFissures,
       'pc/fissures',
     );
+    // 새 배열을 만들면 스테일 표식이 끊겨 제자리에서 고친다
+    for (const fissure of fissures)
+      Object.assign(fissure, TAU_NODES[fissure.node]);
     if (!options?.length) return fissures;
 
     // 거른 배열은 새 객체라 나이 표시가 끊긴다 — 같은 응답이므로 표식을 옮겨 준다

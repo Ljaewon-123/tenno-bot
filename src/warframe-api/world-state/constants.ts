@@ -1,5 +1,6 @@
 import { CacheKey } from '../shared/enum.js';
 import { ArchonBoss, CycleName } from './vo/enum.js';
+import type { Fissure } from './vo/types.js';
 
 /** 겹치는 호출(감지 → 임베드, 동시 커맨드)을 API 대신 DB로 받는다 */
 export const TTL_SECONDS = 60;
@@ -48,3 +49,18 @@ export const VOID_TRADER_WEAPON_CATEGORIES: string[] = [
 /** 할로윈 변종은 character가 내부명(EvilBaroWeek3 등 주차별)으로 와서 그대로 쓰면 제목이 깨진다 */
 export const EVIL_BARO_PREFIX = 'EvilBaro';
 export const EVIL_BARO_NAME = `"Scare-o" Ki'Teer`;
+
+/**
+ * API 서버의 노드 매핑이 타우 이전 버전이라 이름 대신 노드 ID가 온다. 값은 WFCD solNodes.json 그대로.
+ * 서버가 갱신되면 ID가 안 와서 저절로 안 쓰인다 — 그때 지운다.
+ */
+export const TAU_NODES: Record<
+  string,
+  Pick<Fissure, 'node' | 'missionType'> | undefined
+> = {
+  TauNode104: { node: 'Void Cascade (Fornax)', missionType: 'Void Cascade' },
+  TauNode124: { node: 'Survival (Fornax)', missionType: 'Survival' },
+  TauNode154: { node: 'Silica (Perita)', missionType: 'Engineer Defense' },
+  TauNode155: { node: 'Coral (Perita)', missionType: 'Harvest' },
+  TauNode156: { node: 'Basalt (Perita)', missionType: 'Convoy' },
+};

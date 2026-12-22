@@ -38,6 +38,7 @@ describe('DropTableService', () => {
     const queryBuilder = stubQueryBuilder();
     const dropSourceRepository = {
       createQueryBuilder: vi.fn(() => queryBuilder),
+      existsBy: vi.fn().mockResolvedValue(true),
     };
     const dropSourceService = { rebuildDropSources: vi.fn() };
     const service = new DropTableService(
@@ -51,6 +52,7 @@ describe('DropTableService', () => {
       request,
       cacheRepository,
       queryBuilder,
+      dropSourceRepository,
       dropSourceService,
     };
   };
@@ -97,6 +99,16 @@ describe('DropTableService', () => {
 
       await expect(service.getAllDropTables()).rejects.toThrow('boom');
       expect(cacheRepository.save).not.toHaveBeenCalled();
+    });
+  });
+
+  it('성유물 드랍 여부는 미션 보상만 본다', async () => {
+    const { service, dropSourceRepository } = build();
+
+    await expect(service.isRelicDropping('Axi A27 Relic')).resolves.toBe(true);
+    expect(dropSourceRepository.existsBy).toHaveBeenCalledWith({
+      category: DropCategory.Mission,
+      itemName: 'Axi A27 Relic',
     });
   });
 

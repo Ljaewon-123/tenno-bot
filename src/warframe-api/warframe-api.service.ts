@@ -972,14 +972,17 @@ export class WarframeApiService {
       );
 
     const item = this.wfcdItemsService.findRelic(relicName);
+    const dropping =
+      (await this.dropTableService.isRelicDropping(relicName)) ||
+      item?.vaulted === false;
     const best = rewards[0].chance;
 
     return card({
       title: relicName,
       subtitle: [
         `${rewards.length} rewards`,
-        item?.vaulted === true && 'Vaulted',
-        item?.vaulted === false && 'Currently dropping',
+        !dropping && item?.vaulted === true && 'Vaulted',
+        dropping && 'Currently dropping',
         'chance: Intact → Radiant',
       ]
         .filter(Boolean)

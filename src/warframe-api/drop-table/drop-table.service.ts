@@ -78,6 +78,14 @@ export class DropTableService implements OnApplicationBootstrap {
     });
   }
 
+  /** wfcd의 vaulted는 미션에서 나오는 성유물도 true로 준다 — 드랍 테이블을 기준으로 본다 */
+  async isRelicDropping(relicName: string) {
+    return this.dropSourceRepository.existsBy({
+      category: DropCategory.Mission,
+      itemName: relicName,
+    });
+  }
+
   /** 성유물은 773개, 자동완성 상한은 25개 */
   async searchRelicNames(keyword: string) {
     const rows = await this.dropSourceRepository

@@ -578,11 +578,18 @@ describe('WarframeApiService 카드 이미지', () => {
     expect(parts(view).text).not.toContain('Intact → Radiant');
   });
 
-  const withRewards = (rewards: object[], items: object[] = []) =>
+  const withRewards = (
+    rewards: object[],
+    items: object[] = [],
+    dropping = false,
+  ) =>
     new WarframeApiService(
       {} as never,
       new WfcdItemsService(items as never),
-      { findRelicRewards: vi.fn().mockResolvedValue(rewards) } as never,
+      {
+        findRelicRewards: vi.fn().mockResolvedValue(rewards),
+        isRelicDropping: vi.fn().mockResolvedValue(dropping),
+      } as never,
       {} as never,
     );
 
@@ -629,6 +636,15 @@ describe('WarframeApiService 카드 이미지', () => {
     ]);
     // 액세서리를 아이콘이 쓰므로 정방향으로 나가는 길은 셀렉트다
     expect(pagerIds(view)).toContain('relic/reward');
+  });
+
+  it('미션에서 드랍되면 wfcd가 볼팅이라 해도 드랍 중으로 적는다', async () => {
+    const { text } = parts(
+      await withRewards(relicRewards, relicItems, true).relic('Axi A1 Relic'),
+    );
+
+    expect(text).toContain('Currently dropping');
+    expect(text).not.toContain('Vaulted');
   });
 
   /** Section 하나가 칸 3개다 — 보상 8개(24칸)에 헤더·셀렉트·푸터까지 넣어도 40칸 안에 들어야 한다 */
